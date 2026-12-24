@@ -1,0 +1,23 @@
+Package: vcpkg-cmake-config
+Version: 2026-07-21
+Architecture: x64-windows
+Multi-Arch: same
+Abi: d27efd2ab88029c063f464168123e4521ac697fb6111e7f961370a383dc91e99
+Status: install ok installed
+
+Package: vcpkg-cmake
+Version: 2026-12-15
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 849d288c515a14021c046d4390e5ec591d96663a2c29961180b362f14bf3b704
+Status: install ok installed
+
+Package: gtest
+Version: 1.18.0
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: ac764761f5437c22eba4a0b20ca9e9ffcbee02892bc4b17a5bb61c626f9fb69f
+Description: Google Testing and Mocking Framework
+Status: install ok installed
+

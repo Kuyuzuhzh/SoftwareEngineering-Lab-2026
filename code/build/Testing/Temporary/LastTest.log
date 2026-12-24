@@ -1,138 +1,435 @@
-Start testing: Nov 23 09:48 中国标准时间
+Start testing: Dec 24 22:28 中国标准时间
 ----------------------------------------------------------
-1/9 Testing: ledger.empty
-1/9 Test: ledger.empty
-Command: "C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build/Debug/ledger_tests.exe"
-Directory: C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build
-"ledger.empty" start time: Nov 23 09:48 中国标准时间
+1/16 Testing: ReviewEntryTest.AcceptsWaitingEntryAndWritesReviewerMetadata
+1/16 Test: ReviewEntryTest.AcceptsWaitingEntryAndWritesReviewerMetadata
+Command: "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_review_entry_gtest.exe" "--gtest_filter=ReviewEntryTest.AcceptsWaitingEntryAndWritesReviewerMetadata" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build
+"ReviewEntryTest.AcceptsWaitingEntryAndWritesReviewerMetadata" start time: Dec 24 22:28 中国标准时间
 Output:
 ----------------------------------------------------------
-<end of output>
-Test time =   0.03 sec
-----------------------------------------------------------
-Test Passed.
-"ledger.empty" end time: Nov 23 09:48 中国标准时间
-"ledger.empty" time elapsed: 00:00:00
-----------------------------------------------------------
+Running main() from C:\vcpkg\buildtrees\gtest\src\v1.18.0-e6987f02b9.clean\googletest\src\gtest_main.cc
+Note: Google Test filter = ReviewEntryTest.AcceptsWaitingEntryAndWritesReviewerMetadata
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ReviewEntryTest
+[ RUN      ] ReviewEntryTest.AcceptsWaitingEntryAndWritesReviewerMetadata
+[       OK ] ReviewEntryTest.AcceptsWaitingEntryAndWritesReviewerMetadata (0 ms)
+[----------] 1 test from ReviewEntryTest (0 ms total)
 
-2/9 Testing: ledger.service.membership
-2/9 Test: ledger.service.membership
-Command: "C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build/Debug/ledger_service_tests.exe"
-Directory: C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build
-"ledger.service.membership" start time: Nov 23 09:48 中国标准时间
-Output:
-----------------------------------------------------------
-<end of output>
-Test time =   0.05 sec
-----------------------------------------------------------
-Test Passed.
-"ledger.service.membership" end time: Nov 23 09:48 中国标准时间
-"ledger.service.membership" time elapsed: 00:00:00
-----------------------------------------------------------
-
-3/9 Testing: ledger.service.review
-3/9 Test: ledger.service.review
-Command: "C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build/Debug/ledger_review_tests.exe"
-Directory: C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build
-"ledger.service.review" start time: Nov 23 09:48 中国标准时间
-Output:
-----------------------------------------------------------
-<end of output>
-Test time =   0.03 sec
-----------------------------------------------------------
-Test Passed.
-"ledger.service.review" end time: Nov 23 09:48 中国标准时间
-"ledger.service.review" time elapsed: 00:00:00
-----------------------------------------------------------
-
-4/9 Testing: ledger.service.own_entries
-4/9 Test: ledger.service.own_entries
-Command: "C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build/Debug/ledger_own_entries_tests.exe"
-Directory: C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build
-"ledger.service.own_entries" start time: Nov 23 09:48 中国标准时间
-Output:
-----------------------------------------------------------
-<end of output>
-Test time =   0.03 sec
-----------------------------------------------------------
-Test Passed.
-"ledger.service.own_entries" end time: Nov 23 09:48 中国标准时间
-"ledger.service.own_entries" time elapsed: 00:00:00
-----------------------------------------------------------
-
-5/9 Testing: ledger.service.query
-5/9 Test: ledger.service.query
-Command: "C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build/Debug/ledger_query_tests.exe"
-Directory: C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build
-"ledger.service.query" start time: Nov 23 09:48 中国标准时间
-Output:
-----------------------------------------------------------
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
 <end of output>
 Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"ledger.service.query" end time: Nov 23 09:48 中国标准时间
-"ledger.service.query" time elapsed: 00:00:00
+"ReviewEntryTest.AcceptsWaitingEntryAndWritesReviewerMetadata" end time: Dec 24 22:28 中国标准时间
+"ReviewEntryTest.AcceptsWaitingEntryAndWritesReviewerMetadata" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-6/9 Testing: ledger.ui.console
-6/9 Test: ledger.ui.console
-Command: "C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build/Debug/ledger_console_tests.exe"
-Directory: C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build
-"ledger.ui.console" start time: Nov 23 09:48 中国标准时间
+2/16 Testing: ReviewEntryTest.RejectsWaitingEntryAndWritesReviewerMetadata
+2/16 Test: ReviewEntryTest.RejectsWaitingEntryAndWritesReviewerMetadata
+Command: "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_review_entry_gtest.exe" "--gtest_filter=ReviewEntryTest.RejectsWaitingEntryAndWritesReviewerMetadata" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build
+"ReviewEntryTest.RejectsWaitingEntryAndWritesReviewerMetadata" start time: Dec 24 22:28 中国标准时间
 Output:
 ----------------------------------------------------------
-<end of output>
-Test time =   0.03 sec
-----------------------------------------------------------
-Test Passed.
-"ledger.ui.console" end time: Nov 23 09:48 中国标准时间
-"ledger.ui.console" time elapsed: 00:00:00
-----------------------------------------------------------
+Running main() from C:\vcpkg\buildtrees\gtest\src\v1.18.0-e6987f02b9.clean\googletest\src\gtest_main.cc
+Note: Google Test filter = ReviewEntryTest.RejectsWaitingEntryAndWritesReviewerMetadata
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ReviewEntryTest
+[ RUN      ] ReviewEntryTest.RejectsWaitingEntryAndWritesReviewerMetadata
+[       OK ] ReviewEntryTest.RejectsWaitingEntryAndWritesReviewerMetadata (0 ms)
+[----------] 1 test from ReviewEntryTest (0 ms total)
 
-7/9 Testing: ledger.persistence.file
-7/9 Test: ledger.persistence.file
-Command: "C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build/Debug/ledger_file_persistence_tests.exe"
-Directory: C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code
-"ledger.persistence.file" start time: Nov 23 09:48 中国标准时间
-Output:
-----------------------------------------------------------
-<end of output>
-Test time =   0.05 sec
-----------------------------------------------------------
-Test Passed.
-"ledger.persistence.file" end time: Nov 23 09:48 中国标准时间
-"ledger.persistence.file" time elapsed: 00:00:00
-----------------------------------------------------------
-
-8/9 Testing: ledger.ui.paths
-8/9 Test: ledger.ui.paths
-Command: "C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build/Debug/ledger_ui_paths_tests.exe"
-Directory: C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build
-"ledger.ui.paths" start time: Nov 23 09:48 中国标准时间
-Output:
-----------------------------------------------------------
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
 <end of output>
 Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"ledger.ui.paths" end time: Nov 23 09:48 中国标准时间
-"ledger.ui.paths" time elapsed: 00:00:00
+"ReviewEntryTest.RejectsWaitingEntryAndWritesReviewerMetadata" end time: Dec 24 22:28 中国标准时间
+"ReviewEntryTest.RejectsWaitingEntryAndWritesReviewerMetadata" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-9/9 Testing: ledger.service.entry_editing
-9/9 Test: ledger.service.entry_editing
-Command: "C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build/Debug/ledger_entry_editing_tests.exe"
-Directory: C:/Users/31399/Documents/ChatGPT/杞伐瀹為獙/code/build
-"ledger.service.entry_editing" start time: Nov 23 09:48 中国标准时间
+3/16 Testing: ReviewEntryTest.AcceptWritesCompleteAuditLog
+3/16 Test: ReviewEntryTest.AcceptWritesCompleteAuditLog
+Command: "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_review_entry_gtest.exe" "--gtest_filter=ReviewEntryTest.AcceptWritesCompleteAuditLog" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build
+"ReviewEntryTest.AcceptWritesCompleteAuditLog" start time: Dec 24 22:28 中国标准时间
 Output:
 ----------------------------------------------------------
+Running main() from C:\vcpkg\buildtrees\gtest\src\v1.18.0-e6987f02b9.clean\googletest\src\gtest_main.cc
+Note: Google Test filter = ReviewEntryTest.AcceptWritesCompleteAuditLog
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ReviewEntryTest
+[ RUN      ] ReviewEntryTest.AcceptWritesCompleteAuditLog
+[       OK ] ReviewEntryTest.AcceptWritesCompleteAuditLog (0 ms)
+[----------] 1 test from ReviewEntryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
 <end of output>
-Test time =   0.03 sec
+Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"ledger.service.entry_editing" end time: Nov 23 09:48 中国标准时间
-"ledger.service.entry_editing" time elapsed: 00:00:00
+"ReviewEntryTest.AcceptWritesCompleteAuditLog" end time: Dec 24 22:28 中国标准时间
+"ReviewEntryTest.AcceptWritesCompleteAuditLog" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Nov 23 09:48 中国标准时间
+4/16 Testing: ReviewEntryTest.RejectWritesActionSpecificAuditLog
+4/16 Test: ReviewEntryTest.RejectWritesActionSpecificAuditLog
+Command: "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_review_entry_gtest.exe" "--gtest_filter=ReviewEntryTest.RejectWritesActionSpecificAuditLog" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build
+"ReviewEntryTest.RejectWritesActionSpecificAuditLog" start time: Dec 24 22:28 中国标准时间
+Output:
+----------------------------------------------------------
+Running main() from C:\vcpkg\buildtrees\gtest\src\v1.18.0-e6987f02b9.clean\googletest\src\gtest_main.cc
+Note: Google Test filter = ReviewEntryTest.RejectWritesActionSpecificAuditLog
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ReviewEntryTest
+[ RUN      ] ReviewEntryTest.RejectWritesActionSpecificAuditLog
+[       OK ] ReviewEntryTest.RejectWritesActionSpecificAuditLog (0 ms)
+[----------] 1 test from ReviewEntryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ReviewEntryTest.RejectWritesActionSpecificAuditLog" end time: Dec 24 22:28 中国标准时间
+"ReviewEntryTest.RejectWritesActionSpecificAuditLog" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/16 Testing: ReviewEntryTest.RejectsNonPositiveIdentifiers
+5/16 Test: ReviewEntryTest.RejectsNonPositiveIdentifiers
+Command: "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_review_entry_gtest.exe" "--gtest_filter=ReviewEntryTest.RejectsNonPositiveIdentifiers" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build
+"ReviewEntryTest.RejectsNonPositiveIdentifiers" start time: Dec 24 22:28 中国标准时间
+Output:
+----------------------------------------------------------
+Running main() from C:\vcpkg\buildtrees\gtest\src\v1.18.0-e6987f02b9.clean\googletest\src\gtest_main.cc
+Note: Google Test filter = ReviewEntryTest.RejectsNonPositiveIdentifiers
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ReviewEntryTest
+[ RUN      ] ReviewEntryTest.RejectsNonPositiveIdentifiers
+[       OK ] ReviewEntryTest.RejectsNonPositiveIdentifiers (0 ms)
+[----------] 1 test from ReviewEntryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ReviewEntryTest.RejectsNonPositiveIdentifiers" end time: Dec 24 22:28 中国标准时间
+"ReviewEntryTest.RejectsNonPositiveIdentifiers" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/16 Testing: ReviewEntryTest.AcceptsOnlyAcceptedOrRejectedDecision
+6/16 Test: ReviewEntryTest.AcceptsOnlyAcceptedOrRejectedDecision
+Command: "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_review_entry_gtest.exe" "--gtest_filter=ReviewEntryTest.AcceptsOnlyAcceptedOrRejectedDecision" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build
+"ReviewEntryTest.AcceptsOnlyAcceptedOrRejectedDecision" start time: Dec 24 22:28 中国标准时间
+Output:
+----------------------------------------------------------
+Running main() from C:\vcpkg\buildtrees\gtest\src\v1.18.0-e6987f02b9.clean\googletest\src\gtest_main.cc
+Note: Google Test filter = ReviewEntryTest.AcceptsOnlyAcceptedOrRejectedDecision
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ReviewEntryTest
+[ RUN      ] ReviewEntryTest.AcceptsOnlyAcceptedOrRejectedDecision
+[       OK ] ReviewEntryTest.AcceptsOnlyAcceptedOrRejectedDecision (0 ms)
+[----------] 1 test from ReviewEntryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ReviewEntryTest.AcceptsOnlyAcceptedOrRejectedDecision" end time: Dec 24 22:28 中国标准时间
+"ReviewEntryTest.AcceptsOnlyAcceptedOrRejectedDecision" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/16 Testing: ReviewEntryTest.ReturnsNotFoundWhenBookDoesNotExist
+7/16 Test: ReviewEntryTest.ReturnsNotFoundWhenBookDoesNotExist
+Command: "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_review_entry_gtest.exe" "--gtest_filter=ReviewEntryTest.ReturnsNotFoundWhenBookDoesNotExist" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build
+"ReviewEntryTest.ReturnsNotFoundWhenBookDoesNotExist" start time: Dec 24 22:28 中国标准时间
+Output:
+----------------------------------------------------------
+Running main() from C:\vcpkg\buildtrees\gtest\src\v1.18.0-e6987f02b9.clean\googletest\src\gtest_main.cc
+Note: Google Test filter = ReviewEntryTest.ReturnsNotFoundWhenBookDoesNotExist
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ReviewEntryTest
+[ RUN      ] ReviewEntryTest.ReturnsNotFoundWhenBookDoesNotExist
+[       OK ] ReviewEntryTest.ReturnsNotFoundWhenBookDoesNotExist (0 ms)
+[----------] 1 test from ReviewEntryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ReviewEntryTest.ReturnsNotFoundWhenBookDoesNotExist" end time: Dec 24 22:28 中国标准时间
+"ReviewEntryTest.ReturnsNotFoundWhenBookDoesNotExist" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/16 Testing: ReviewEntryTest.ReturnsNotFoundMissingEntryOrEntryInAnotherBook
+8/16 Test: ReviewEntryTest.ReturnsNotFoundMissingEntryOrEntryInAnotherBook
+Command: "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_review_entry_gtest.exe" "--gtest_filter=ReviewEntryTest.ReturnsNotFoundMissingEntryOrEntryInAnotherBook" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build
+"ReviewEntryTest.ReturnsNotFoundMissingEntryOrEntryInAnotherBook" start time: Dec 24 22:28 中国标准时间
+Output:
+----------------------------------------------------------
+Running main() from C:\vcpkg\buildtrees\gtest\src\v1.18.0-e6987f02b9.clean\googletest\src\gtest_main.cc
+Note: Google Test filter = ReviewEntryTest.ReturnsNotFoundMissingEntryOrEntryInAnotherBook
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ReviewEntryTest
+[ RUN      ] ReviewEntryTest.ReturnsNotFoundMissingEntryOrEntryInAnotherBook
+[       OK ] ReviewEntryTest.ReturnsNotFoundMissingEntryOrEntryInAnotherBook (0 ms)
+[----------] 1 test from ReviewEntryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ReviewEntryTest.ReturnsNotFoundMissingEntryOrEntryInAnotherBook" end time: Dec 24 22:28 中国标准时间
+"ReviewEntryTest.ReturnsNotFoundMissingEntryOrEntryInAnotherBook" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/16 Testing: ReviewEntryTest.ReturnsInvalidStateForClosedBook
+9/16 Test: ReviewEntryTest.ReturnsInvalidStateForClosedBook
+Command: "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_review_entry_gtest.exe" "--gtest_filter=ReviewEntryTest.ReturnsInvalidStateForClosedBook" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build
+"ReviewEntryTest.ReturnsInvalidStateForClosedBook" start time: Dec 24 22:28 中国标准时间
+Output:
+----------------------------------------------------------
+Running main() from C:\vcpkg\buildtrees\gtest\src\v1.18.0-e6987f02b9.clean\googletest\src\gtest_main.cc
+Note: Google Test filter = ReviewEntryTest.ReturnsInvalidStateForClosedBook
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ReviewEntryTest
+[ RUN      ] ReviewEntryTest.ReturnsInvalidStateForClosedBook
+[       OK ] ReviewEntryTest.ReturnsInvalidStateForClosedBook (0 ms)
+[----------] 1 test from ReviewEntryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.13 sec
+----------------------------------------------------------
+Test Passed.
+"ReviewEntryTest.ReturnsInvalidStateForClosedBook" end time: Dec 24 22:28 中国标准时间
+"ReviewEntryTest.ReturnsInvalidStateForClosedBook" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/16 Testing: ReviewEntryTest.DeniesMemberWithoutAuditorRole
+10/16 Test: ReviewEntryTest.DeniesMemberWithoutAuditorRole
+Command: "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_review_entry_gtest.exe" "--gtest_filter=ReviewEntryTest.DeniesMemberWithoutAuditorRole" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build
+"ReviewEntryTest.DeniesMemberWithoutAuditorRole" start time: Dec 24 22:28 中国标准时间
+Output:
+----------------------------------------------------------
+Running main() from C:\vcpkg\buildtrees\gtest\src\v1.18.0-e6987f02b9.clean\googletest\src\gtest_main.cc
+Note: Google Test filter = ReviewEntryTest.DeniesMemberWithoutAuditorRole
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ReviewEntryTest
+[ RUN      ] ReviewEntryTest.DeniesMemberWithoutAuditorRole
+[       OK ] ReviewEntryTest.DeniesMemberWithoutAuditorRole (0 ms)
+[----------] 1 test from ReviewEntryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ReviewEntryTest.DeniesMemberWithoutAuditorRole" end time: Dec 24 22:28 中国标准时间
+"ReviewEntryTest.DeniesMemberWithoutAuditorRole" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/16 Testing: ReviewEntryTest.DeniesActorOutsideBookMembership
+11/16 Test: ReviewEntryTest.DeniesActorOutsideBookMembership
+Command: "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_review_entry_gtest.exe" "--gtest_filter=ReviewEntryTest.DeniesActorOutsideBookMembership" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build
+"ReviewEntryTest.DeniesActorOutsideBookMembership" start time: Dec 24 22:28 中国标准时间
+Output:
+----------------------------------------------------------
+Running main() from C:\vcpkg\buildtrees\gtest\src\v1.18.0-e6987f02b9.clean\googletest\src\gtest_main.cc
+Note: Google Test filter = ReviewEntryTest.DeniesActorOutsideBookMembership
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ReviewEntryTest
+[ RUN      ] ReviewEntryTest.DeniesActorOutsideBookMembership
+[       OK ] ReviewEntryTest.DeniesActorOutsideBookMembership (0 ms)
+[----------] 1 test from ReviewEntryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ReviewEntryTest.DeniesActorOutsideBookMembership" end time: Dec 24 22:28 中国标准时间
+"ReviewEntryTest.DeniesActorOutsideBookMembership" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/16 Testing: ReviewEntryTest.ReturnsConflictForAlreadyAcceptedEntry
+12/16 Test: ReviewEntryTest.ReturnsConflictForAlreadyAcceptedEntry
+Command: "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_review_entry_gtest.exe" "--gtest_filter=ReviewEntryTest.ReturnsConflictForAlreadyAcceptedEntry" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build
+"ReviewEntryTest.ReturnsConflictForAlreadyAcceptedEntry" start time: Dec 24 22:28 中国标准时间
+Output:
+----------------------------------------------------------
+Running main() from C:\vcpkg\buildtrees\gtest\src\v1.18.0-e6987f02b9.clean\googletest\src\gtest_main.cc
+Note: Google Test filter = ReviewEntryTest.ReturnsConflictForAlreadyAcceptedEntry
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ReviewEntryTest
+[ RUN      ] ReviewEntryTest.ReturnsConflictForAlreadyAcceptedEntry
+[       OK ] ReviewEntryTest.ReturnsConflictForAlreadyAcceptedEntry (0 ms)
+[----------] 1 test from ReviewEntryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ReviewEntryTest.ReturnsConflictForAlreadyAcceptedEntry" end time: Dec 24 22:28 中国标准时间
+"ReviewEntryTest.ReturnsConflictForAlreadyAcceptedEntry" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/16 Testing: ReviewEntryTest.ReturnsConflictForAlreadyRejectedEntry
+13/16 Test: ReviewEntryTest.ReturnsConflictForAlreadyRejectedEntry
+Command: "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_review_entry_gtest.exe" "--gtest_filter=ReviewEntryTest.ReturnsConflictForAlreadyRejectedEntry" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build
+"ReviewEntryTest.ReturnsConflictForAlreadyRejectedEntry" start time: Dec 24 22:28 中国标准时间
+Output:
+----------------------------------------------------------
+Running main() from C:\vcpkg\buildtrees\gtest\src\v1.18.0-e6987f02b9.clean\googletest\src\gtest_main.cc
+Note: Google Test filter = ReviewEntryTest.ReturnsConflictForAlreadyRejectedEntry
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ReviewEntryTest
+[ RUN      ] ReviewEntryTest.ReturnsConflictForAlreadyRejectedEntry
+[       OK ] ReviewEntryTest.ReturnsConflictForAlreadyRejectedEntry (0 ms)
+[----------] 1 test from ReviewEntryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ReviewEntryTest.ReturnsConflictForAlreadyRejectedEntry" end time: Dec 24 22:28 中国标准时间
+"ReviewEntryTest.ReturnsConflictForAlreadyRejectedEntry" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/16 Testing: ReviewEntryTest.ReturnsInvalidStateForDraftAndDeletedEntries
+14/16 Test: ReviewEntryTest.ReturnsInvalidStateForDraftAndDeletedEntries
+Command: "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_review_entry_gtest.exe" "--gtest_filter=ReviewEntryTest.ReturnsInvalidStateForDraftAndDeletedEntries" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build
+"ReviewEntryTest.ReturnsInvalidStateForDraftAndDeletedEntries" start time: Dec 24 22:28 中国标准时间
+Output:
+----------------------------------------------------------
+Running main() from C:\vcpkg\buildtrees\gtest\src\v1.18.0-e6987f02b9.clean\googletest\src\gtest_main.cc
+Note: Google Test filter = ReviewEntryTest.ReturnsInvalidStateForDraftAndDeletedEntries
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ReviewEntryTest
+[ RUN      ] ReviewEntryTest.ReturnsInvalidStateForDraftAndDeletedEntries
+[       OK ] ReviewEntryTest.ReturnsInvalidStateForDraftAndDeletedEntries (0 ms)
+[----------] 1 test from ReviewEntryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ReviewEntryTest.ReturnsInvalidStateForDraftAndDeletedEntries" end time: Dec 24 22:28 中国标准时间
+"ReviewEntryTest.ReturnsInvalidStateForDraftAndDeletedEntries" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/16 Testing: ReviewEntryTest.AllowsCreatorWhoAlsoHasAuditorRole
+15/16 Test: ReviewEntryTest.AllowsCreatorWhoAlsoHasAuditorRole
+Command: "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_review_entry_gtest.exe" "--gtest_filter=ReviewEntryTest.AllowsCreatorWhoAlsoHasAuditorRole" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build
+"ReviewEntryTest.AllowsCreatorWhoAlsoHasAuditorRole" start time: Dec 24 22:28 中国标准时间
+Output:
+----------------------------------------------------------
+Running main() from C:\vcpkg\buildtrees\gtest\src\v1.18.0-e6987f02b9.clean\googletest\src\gtest_main.cc
+Note: Google Test filter = ReviewEntryTest.AllowsCreatorWhoAlsoHasAuditorRole
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ReviewEntryTest
+[ RUN      ] ReviewEntryTest.AllowsCreatorWhoAlsoHasAuditorRole
+[       OK ] ReviewEntryTest.AllowsCreatorWhoAlsoHasAuditorRole (0 ms)
+[----------] 1 test from ReviewEntryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ReviewEntryTest.AllowsCreatorWhoAlsoHasAuditorRole" end time: Dec 24 22:28 中国标准时间
+"ReviewEntryTest.AllowsCreatorWhoAlsoHasAuditorRole" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/16 Testing: ReviewEntryTest.CannotReviewSameEntryTwiceAfterSuccess
+16/16 Test: ReviewEntryTest.CannotReviewSameEntryTwiceAfterSuccess
+Command: "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_review_entry_gtest.exe" "--gtest_filter=ReviewEntryTest.CannotReviewSameEntryTwiceAfterSuccess" "--gtest_also_run_disabled_tests"
+Directory: C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build
+"ReviewEntryTest.CannotReviewSameEntryTwiceAfterSuccess" start time: Dec 24 22:28 中国标准时间
+Output:
+----------------------------------------------------------
+Running main() from C:\vcpkg\buildtrees\gtest\src\v1.18.0-e6987f02b9.clean\googletest\src\gtest_main.cc
+Note: Google Test filter = ReviewEntryTest.CannotReviewSameEntryTwiceAfterSuccess
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ReviewEntryTest
+[ RUN      ] ReviewEntryTest.CannotReviewSameEntryTwiceAfterSuccess
+[       OK ] ReviewEntryTest.CannotReviewSameEntryTwiceAfterSuccess (0 ms)
+[----------] 1 test from ReviewEntryTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ReviewEntryTest.CannotReviewSameEntryTwiceAfterSuccess" end time: Dec 24 22:28 中国标准时间
+"ReviewEntryTest.CannotReviewSameEntryTwiceAfterSuccess" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 24 22:28 中国标准时间

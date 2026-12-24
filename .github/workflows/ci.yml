@@ -1,0 +1,48 @@
+name: Windows C++17 CI
+
+# 推送到 master/main 或提交 Pull Request 时自动运行
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Windows CMake + GTest
+    runs-on: windows-2022
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 使用与 code/vcpkg.json 的 builtin-baseline 一致的 vcpkg 版本
+      - name: Setup vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgDirectory: ${{ github.workspace }}/vcpkg
+          vcpkgGitCommitId: 4a8137c3f270e790e83bf168ca4e7ddd3833e27e
+
+      - name: Configure CMake project
+        shell: pwsh
+        run: |
+          cmake -S code -B build `
+            -G "Visual Studio 17 2022" -A x64 `
+            "-DCMAKE_TOOLCHAIN_FILE=${{ github.workspace }}/vcpkg/scripts/buildsystems/vcpkg.cmake" `
+            -DVCPKG_TARGET_TRIPLET=x64-windows `
+            -DBUILD_TESTING=ON
+
+      - name: Build application and tests
+        shell: pwsh
+        run: |
+          cmake --build build --config Debug --parallel
+
+      - name: Run GTest unit tests
+        shell: pwsh
+        run: |
+          ctest --test-dir build -C Debug --output-on-failure

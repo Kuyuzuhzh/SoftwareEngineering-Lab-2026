@@ -1,6 +1,6 @@
-^C:\USERS\31399\DOCUMENTS\CHATGPT\软工实验\CODE\CMAKELISTS.TXT
+^C:\USERS\31399\DOCUMENTS\CHATGPT\SE_EXPERIMENT\CODE\CMAKELISTS.TXT
 setlocal
-"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/31399/Documents/ChatGPT/软工实验/code -BC:/Users/31399/Documents/ChatGPT/软工实验/code/build --check-stamp-file C:/Users/31399/Documents/ChatGPT/软工实验/code/build/CMakeFiles/generate.stamp
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/31399/Documents/ChatGPT/SE_Experiment/code -BC:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build --check-stamp-file C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/CMakeFiles/generate.stamp
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone

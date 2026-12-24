@@ -1,0 +1,92 @@
+{
+  "tests": 16,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "ReviewEntryTest",
+      "tests": 16,
+      "testsuite": [
+        {
+          "name": "AcceptsWaitingEntryAndWritesReviewerMetadata",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\review_entry_gtest.cpp",
+          "line": 126
+        },
+        {
+          "name": "RejectsWaitingEntryAndWritesReviewerMetadata",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\review_entry_gtest.cpp",
+          "line": 138
+        },
+        {
+          "name": "AcceptWritesCompleteAuditLog",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\review_entry_gtest.cpp",
+          "line": 150
+        },
+        {
+          "name": "RejectWritesActionSpecificAuditLog",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\review_entry_gtest.cpp",
+          "line": 172
+        },
+        {
+          "name": "RejectsNonPositiveIdentifiers",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\review_entry_gtest.cpp",
+          "line": 187
+        },
+        {
+          "name": "AcceptsOnlyAcceptedOrRejectedDecision",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\review_entry_gtest.cpp",
+          "line": 207
+        },
+        {
+          "name": "ReturnsNotFoundWhenBookDoesNotExist",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\review_entry_gtest.cpp",
+          "line": 225
+        },
+        {
+          "name": "ReturnsNotFoundMissingEntryOrEntryInAnotherBook",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\review_entry_gtest.cpp",
+          "line": 231
+        },
+        {
+          "name": "ReturnsInvalidStateForClosedBook",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\review_entry_gtest.cpp",
+          "line": 241
+        },
+        {
+          "name": "DeniesMemberWithoutAuditorRole",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\review_entry_gtest.cpp",
+          "line": 251
+        },
+        {
+          "name": "DeniesActorOutsideBookMembership",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\review_entry_gtest.cpp",
+          "line": 261
+        },
+        {
+          "name": "ReturnsConflictForAlreadyAcceptedEntry",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\review_entry_gtest.cpp",
+          "line": 268
+        },
+        {
+          "name": "ReturnsConflictForAlreadyRejectedEntry",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\review_entry_gtest.cpp",
+          "line": 278
+        },
+        {
+          "name": "ReturnsInvalidStateForDraftAndDeletedEntries",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\review_entry_gtest.cpp",
+          "line": 288
+        },
+        {
+          "name": "AllowsCreatorWhoAlsoHasAuditorRole",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\review_entry_gtest.cpp",
+          "line": 299
+        },
+        {
+          "name": "CannotReviewSameEntryTwiceAfterSuccess",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\review_entry_gtest.cpp",
+          "line": 309
+        }
+      ]
+    }
+  ]
+}

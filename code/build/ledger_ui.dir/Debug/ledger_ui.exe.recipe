@@ -2,10 +2,10 @@
 <Project>
   <ProjectOutputs>
     <ProjectOutput>
-      <FullPath>C:\Users\31399\Documents\ChatGPT\软工实验\code\build\x64\Debug\ZERO_CHECK</FullPath>
+      <FullPath>C:\Users\31399\Documents\ChatGPT\SE_Experiment\code\build\x64\Debug\ZERO_CHECK</FullPath>
     </ProjectOutput>
     <ProjectOutput>
-      <FullPath>C:\Users\31399\Documents\ChatGPT\软工实验\code\build\Debug\ledger_ui.exe</FullPath>
+      <FullPath>C:\Users\31399\Documents\ChatGPT\SE_Experiment\code\build\Debug\ledger_ui.exe</FullPath>
     </ProjectOutput>
   </ProjectOutputs>
   <ContentFiles />

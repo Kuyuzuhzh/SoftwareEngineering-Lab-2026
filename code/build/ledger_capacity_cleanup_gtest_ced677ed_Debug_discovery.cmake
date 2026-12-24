@@ -1,0 +1,20 @@
+include("C:/Program Files/CMake/share/cmake-4.5/Modules/GoogleTestAddTests.cmake")
+gtest_discover_tests_impl(
+  TEST_TARGET [==[ledger_capacity_cleanup_gtest]==]
+  TEST_EXECUTABLE [==[C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/Debug/ledger_capacity_cleanup_gtest.exe]==]
+  TEST_EXECUTOR [==[]==]
+  TEST_WORKING_DIR [==[C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build]==]
+  TEST_EXTRA_ARGS [==[]==]
+  TEST_PROPERTIES [==[]==]
+  TEST_PREFIX [==[]==]
+  TEST_SUFFIX [==[]==]
+  TEST_FILTER [==[]==]
+  NO_PRETTY_TYPES [==[FALSE]==]
+  NO_PRETTY_VALUES [==[FALSE]==]
+  TEST_LIST [==[ledger_capacity_cleanup_gtest_TESTS]==]
+  CTEST_FILE [==[C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/ledger_capacity_cleanup_gtest_ced677ed_Debug_tests.cmake]==]
+  TEST_DISCOVERY_TIMEOUT [==[30]==]
+  TEST_DISCOVERY_EXTRA_ARGS [==[]==]
+  TEST_XML_OUTPUT_DIR [==[]==]
+  TEST_JSON_OUTPUT_DIR [==[C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build]==]
+)

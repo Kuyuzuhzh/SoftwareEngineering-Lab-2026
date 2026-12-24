@@ -1,25 +1,7 @@
 Detecting compiler hash for triplet x64-windows...
 -- Automatically setting %HTTP(S)_PROXY% environment variables to "127.0.0.1:7897".
 Compiler found: C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe
-The following packages will be built and installed:
-    gtest:x64-windows@1.18.0
-  * vcpkg-cmake:x64-windows@2026-12-15
-  * vcpkg-cmake-config:x64-windows@2026-07-21
-Additional packages (*) will be modified to complete this operation.
-Restored 3 package(s) from C:\Users\31399\AppData\Local\vcpkg\archives in 271 ms. Use --debug to see more details.
-Installing 1/3 vcpkg-cmake-config:x64-windows@2026-07-21...
-vcpkg-cmake-config:x64-windows@2026-07-21 package ABI: d27efd2ab88029c063f464168123e4521ac697fb6111e7f961370a383dc91e99
-Elapsed time to handle vcpkg-cmake-config:x64-windows: 32.8 ms
-Installing 2/3 vcpkg-cmake:x64-windows@2026-12-15...
-vcpkg-cmake:x64-windows@2026-12-15 package ABI: 849d288c515a14021c046d4390e5ec591d96663a2c29961180b362f14bf3b704
-Elapsed time to handle vcpkg-cmake:x64-windows: 109 ms
-Installing 3/3 gtest:x64-windows@1.18.0...
-gtest:x64-windows@1.18.0 package ABI: ac764761f5437c22eba4a0b20ca9e9ffcbee02892bc4b17a5bb61c626f9fb69f
-Elapsed time to handle gtest:x64-windows: 122 ms
-Installed contents are licensed to you by owners. Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
-Packages installed in this vcpkg installation declare the following licenses:
-BSD-3-Clause
-MIT
+All requested packages are currently installed.
 The package gtest is compatible with built-in CMake targets:
 
     enable_testing()
@@ -29,4 +11,4 @@ The package gtest is compatible with built-in CMake targets:
     
     add_test(AllTestsInMain main)
 
-All requested installations completed successfully in: 267 ms
+All requested installations completed successfully in: 294 us

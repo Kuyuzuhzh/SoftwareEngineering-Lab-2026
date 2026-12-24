@@ -80,6 +80,7 @@ private:
 
     std::unique_ptr<IDataStore> data_store_;
     std::optional<std::filesystem::path> current_file_;
+    std::filesystem::path workspace_root_;
     DatabaseSnapshot snapshot_;
     std::mutex snapshot_mutex_;
 

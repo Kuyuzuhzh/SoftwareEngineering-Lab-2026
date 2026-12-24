@@ -108,4 +108,84 @@ if(BUILD_TESTING)
         ledger_review_entry_gtest
         DISCOVERY_TIMEOUT 30
     )
+
+    add_executable(
+        ledger_capacity_cleanup_gtest
+        tests/capacity_cleanup_gtest.cpp
+    )
+    target_include_directories(ledger_capacity_cleanup_gtest PRIVATE src)
+    target_link_libraries(
+        ledger_capacity_cleanup_gtest
+        PRIVATE ledger_service GTest::gtest GTest::gtest_main
+    )
+    if(MSVC)
+        target_compile_options(
+            ledger_capacity_cleanup_gtest
+            PRIVATE /W4 /permissive-
+        )
+    endif()
+    gtest_discover_tests(
+        ledger_capacity_cleanup_gtest
+        DISCOVERY_TIMEOUT 30
+    )
+
+    add_executable(
+        ledger_path_binding_gtest
+        tests/path_binding_gtest.cpp
+    )
+    target_include_directories(ledger_path_binding_gtest PRIVATE src)
+    target_link_libraries(
+        ledger_path_binding_gtest
+        PRIVATE ledger_service ledger_datastore GTest::gtest GTest::gtest_main
+    )
+    if(MSVC)
+        target_compile_options(
+            ledger_path_binding_gtest
+            PRIVATE /W4 /permissive-
+        )
+    endif()
+    gtest_discover_tests(
+        ledger_path_binding_gtest
+        DISCOVERY_TIMEOUT 30
+    )
+
+    add_executable(
+        ledger_concurrent_save_gtest
+        tests/concurrent_save_gtest.cpp
+    )
+    target_include_directories(ledger_concurrent_save_gtest PRIVATE src)
+    target_link_libraries(
+        ledger_concurrent_save_gtest
+        PRIVATE ledger_datastore GTest::gtest GTest::gtest_main
+    )
+    if(MSVC)
+        target_compile_options(
+            ledger_concurrent_save_gtest
+            PRIVATE /W4 /permissive-
+        )
+    endif()
+    gtest_discover_tests(
+        ledger_concurrent_save_gtest
+        DISCOVERY_TIMEOUT 30
+    )
+
+    add_executable(
+        ledger_load_limits_gtest
+        tests/load_limits_gtest.cpp
+    )
+    target_include_directories(ledger_load_limits_gtest PRIVATE src)
+    target_link_libraries(
+        ledger_load_limits_gtest
+        PRIVATE ledger_datastore GTest::gtest GTest::gtest_main
+    )
+    if(MSVC)
+        target_compile_options(
+            ledger_load_limits_gtest
+            PRIVATE /W4 /permissive-
+        )
+    endif()
+    gtest_discover_tests(
+        ledger_load_limits_gtest
+        DISCOVERY_TIMEOUT 30
+    )
 endif()

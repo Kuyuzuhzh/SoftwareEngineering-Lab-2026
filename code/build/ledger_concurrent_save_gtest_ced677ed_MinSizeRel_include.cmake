@@ -1,0 +1,5 @@
+if(EXISTS "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/ledger_concurrent_save_gtest_ced677ed_MinSizeRel_tests.cmake")
+  include("C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/ledger_concurrent_save_gtest_ced677ed_MinSizeRel_tests.cmake")
+else()
+  add_test(ledger_concurrent_save_gtest_NOT_BUILT ledger_concurrent_save_gtest_NOT_BUILT)
+endif()

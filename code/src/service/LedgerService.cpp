@@ -18,6 +18,32 @@ constexpr std::size_t kMaximumAuditors = 16;
 constexpr std::int64_t kMinimumMoneyCents = 1;
 constexpr std::int64_t kMaximumMoneyCents = 999999;
 
+std::filesystem::path CaptureWorkingDirectory() {
+    std::error_code error;
+    auto root = std::filesystem::current_path(error);
+    if (error) {
+        return {};
+    }
+    return root.lexically_normal();
+}
+
+std::filesystem::path ResolveSnapshotPath(
+    const std::filesystem::path& workspace_root,
+    const std::filesystem::path& requested) {
+    if (workspace_root.empty() || requested.empty() ||
+        requested.is_absolute() || requested.has_root_name() ||
+        requested.has_root_directory() || !requested.has_parent_path() ||
+        !requested.has_filename()) {
+        return {};
+    }
+    for (const auto& component : requested) {
+        if (component == "..") {
+            return {};
+        }
+    }
+    return (workspace_root / requested).lexically_normal();
+}
+
 Status StubStatus() {
     return Status{ErrorCode::NotImplemented, "该服务操作尚未实现。"};
 }
@@ -313,19 +339,27 @@ LedgerService::LedgerService(std::unique_ptr<IDataStore> data_store)
 LedgerService::LedgerService(
     std::unique_ptr<IDataStore> data_store,
     DatabaseSnapshot snapshot)
-    : data_store_(std::move(data_store)), snapshot_(std::move(snapshot)) {}
+    : data_store_(std::move(data_store)),
+      workspace_root_(CaptureWorkingDirectory()),
+      snapshot_(std::move(snapshot)) {}
 
 Status LedgerService::Open(const std::filesystem::path& source) {
     std::lock_guard<std::mutex> lock(snapshot_mutex_);
     if (!data_store_) {
         return Failure(ErrorCode::InternalError, "尚未配置数据存储。");
     }
-    auto loaded = data_store_->Load(source);
+    const auto resolved = ResolveSnapshotPath(workspace_root_, source);
+    if (resolved.empty()) {
+        return Failure(
+            ErrorCode::InvalidArgument,
+            "快照路径必须位于可信工作目录内并使用相对项目路径。");
+    }
+    auto loaded = data_store_->Load(resolved);
     if (loaded.status.code != ErrorCode::Ok) {
         return loaded.status;
     }
     snapshot_ = std::move(*loaded.value);
-    current_file_ = source;
+    current_file_ = resolved;
     return Success();
 }
 
@@ -334,9 +368,15 @@ Status LedgerService::SaveAs(const std::filesystem::path& destination) {
     if (!data_store_) {
         return Failure(ErrorCode::InternalError, "尚未配置数据存储。");
     }
-    const auto status = data_store_->Save(destination, snapshot_);
+    const auto resolved = ResolveSnapshotPath(workspace_root_, destination);
+    if (resolved.empty()) {
+        return Failure(
+            ErrorCode::InvalidArgument,
+            "快照路径必须位于可信工作目录内并使用相对项目路径。");
+    }
+    const auto status = data_store_->Save(resolved, snapshot_);
     if (status.code == ErrorCode::Ok) {
-        current_file_ = destination;
+        current_file_ = resolved;
     }
     return status;
 }
@@ -587,12 +627,27 @@ Result<Entry> LedgerService::AddEntry(UserId actor_id, const Entry& draft) {
 
     DatabaseSnapshot previous = snapshot_;
     if (snapshot_.entries.size() >= 2000) {
-        const auto oldest = std::min_element(
-            snapshot_.entries.begin(),
-            snapshot_.entries.end(),
-            [](const Entry& left, const Entry& right) {
-                return left.occurred_at < right.occurred_at;
-            });
+        auto oldest = snapshot_.entries.end();
+        for (auto candidate = snapshot_.entries.begin();
+             candidate != snapshot_.entries.end();
+             ++candidate) {
+            if (candidate->book_id != draft.book_id) {
+                continue;
+            }
+            if (oldest == snapshot_.entries.end() ||
+                candidate->occurred_at < oldest->occurred_at ||
+                (candidate->occurred_at == oldest->occurred_at &&
+                 candidate->id < oldest->id)) {
+                oldest = candidate;
+            }
+        }
+        if (oldest == snapshot_.entries.end()) {
+            return Result<Entry>{
+                Failure(
+                    ErrorCode::LimitExceeded,
+                    "全局条目容量已满，且当前账本没有可清理条目。"),
+                std::nullopt};
+        }
         const auto oldest_id = oldest->id;
         snapshot_.logs.erase(
             std::remove_if(

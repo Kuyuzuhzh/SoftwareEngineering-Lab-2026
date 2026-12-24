@@ -378,8 +378,8 @@ HWND Edit(HWND dialog, int id, const wchar_t* value, int y) {
         reinterpret_cast<HINSTANCE>(GetWindowLongPtrW(dialog, GWLP_HINSTANCE)), nullptr);
 }
 
-void Button(HWND dialog, int id, const wchar_t* text, int x, int y) {
-    CreateWindowExW(
+HWND Button(HWND dialog, int id, const wchar_t* text, int x, int y) {
+    return CreateWindowExW(
         0, L"BUTTON", text, WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON,
         x, y, 175, 28, dialog,
         reinterpret_cast<HMENU>(static_cast<INT_PTR>(id)),
@@ -396,7 +396,7 @@ std::wstring CurrentDate() {
     return buffer;
 }
 
-void Controls(HWND dialog) {
+bool Controls(HWND dialog) {
     const auto current_date = CurrentDate();
     const std::vector<std::pair<const wchar_t*, const wchar_t*>> fields{
         {L"操作人编号", L"1"}, {L"账本编号", L"1"}, {L"用户/条目编号", L"1"},
@@ -409,8 +409,20 @@ void Controls(HWND dialog) {
     for (std::size_t index = 0; index < fields.size(); ++index) {
         const int extra_height = index > 12 ? 24 : 0;
         const int y = 12 + static_cast<int>(index) * 28 + extra_height;
-        Label(dialog, fields[index].first, 20, y, 255, index == 12 ? 44 : 22);
-        Edit(dialog, kActorEdit + static_cast<int>(index), fields[index].second, y - 3);
+        if (Label(
+                dialog,
+                fields[index].first,
+                20,
+                y,
+                255,
+                index == 12 ? 44 : 22) == nullptr ||
+            Edit(
+                dialog,
+                kActorEdit + static_cast<int>(index),
+                fields[index].second,
+                y - 3) == nullptr) {
+            return false;
+        }
     }
 
     const std::vector<std::pair<int, const wchar_t*>> buttons{
@@ -421,14 +433,16 @@ void Controls(HWND dialog) {
         {kDiscardButton, L"作废待审核/已通过"}, {kQueryButton, L"组合查询"},
         {kOwnButton, L"本人条目"}, {kCloseButton, L"关闭"}};
     for (std::size_t index = 0; index < buttons.size(); ++index) {
-        Button(
-            dialog,
-            buttons[index].first,
-            buttons[index].second,
-            20 + static_cast<int>(index % 4) * 190,
-            462 + static_cast<int>(index / 4) * 34);
+        if (Button(
+                dialog,
+                buttons[index].first,
+                buttons[index].second,
+                20 + static_cast<int>(index % 4) * 190,
+                462 + static_cast<int>(index / 4) * 34) == nullptr) {
+            return false;
+        }
     }
-    CreateWindowExW(
+    if (CreateWindowExW(
         WS_EX_CLIENTEDGE,
         L"EDIT",
         L"操作结果显示在此处",
@@ -440,7 +454,10 @@ void Controls(HWND dialog) {
         dialog,
         reinterpret_cast<HMENU>(static_cast<INT_PTR>(kOutputEdit)),
         reinterpret_cast<HINSTANCE>(GetWindowLongPtrW(dialog, GWLP_HINSTANCE)),
-        nullptr);
+        nullptr) == nullptr) {
+        return false;
+    }
+    return true;
 }
 
 LRESULT CALLBACK Procedure(HWND dialog, UINT message, WPARAM w_param, LPARAM l_param) {
@@ -450,8 +467,7 @@ LRESULT CALLBACK Procedure(HWND dialog, UINT message, WPARAM w_param, LPARAM l_p
     }
     switch (message) {
     case WM_CREATE:
-        Controls(dialog);
-        return 0;
+        return Controls(dialog) ? 0 : -1;
     case WM_COMMAND:
         if (auto* state = State(dialog)) {
             switch (LOWORD(w_param)) {
@@ -487,7 +503,14 @@ LRESULT CALLBACK Procedure(HWND dialog, UINT message, WPARAM w_param, LPARAM l_p
 } // namespace
 
 void ShowOperationsDialog(HWND owner, ILedgerService& service) {
-    SetProjectWorkingDirectory();
+    if (!SetProjectWorkingDirectory()) {
+        MessageBoxW(
+            owner,
+            L"无法设置项目工作目录，无法打开账本操作。",
+            L"打开失败",
+            MB_OK | MB_ICONERROR);
+        return;
+    }
     const auto instance = reinterpret_cast<HINSTANCE>(GetWindowLongPtrW(owner, GWLP_HINSTANCE));
     WNDCLASSEXW window_class{};
     if (GetClassInfoExW(instance, kDialogClass, &window_class) == 0) {
@@ -517,6 +540,11 @@ void ShowOperationsDialog(HWND owner, ILedgerService& service) {
         state.get());
     if (dialog == nullptr) {
         EnableWindow(owner, TRUE);
+        MessageBoxW(
+            owner,
+            L"无法创建账本操作窗口。",
+            L"窗口创建失败",
+            MB_OK | MB_ICONERROR);
         return;
     }
     state.release();

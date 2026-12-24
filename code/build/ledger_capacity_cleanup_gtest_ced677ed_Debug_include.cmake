@@ -1,0 +1,5 @@
+if(EXISTS "C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/ledger_capacity_cleanup_gtest_ced677ed_Debug_tests.cmake")
+  include("C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/ledger_capacity_cleanup_gtest_ced677ed_Debug_tests.cmake")
+else()
+  add_test(ledger_capacity_cleanup_gtest_NOT_BUILT ledger_capacity_cleanup_gtest_NOT_BUILT)
+endif()

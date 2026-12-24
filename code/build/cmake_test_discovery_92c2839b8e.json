@@ -1,0 +1,17 @@
+{
+  "tests": 1,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "ConcurrentSaveTest",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "ConcurrentSavesProduceCompleteSnapshotAndLeaveNoTemporaryFiles",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\concurrent_save_gtest.cpp",
+          "line": 81
+        }
+      ]
+    }
+  ]
+}

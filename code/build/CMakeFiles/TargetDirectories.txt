@@ -9,6 +9,10 @@ C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/CMakeFiles/ledger_cons
 C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/CMakeFiles/ledger_console.dir
 C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/CMakeFiles/ledger_ui_paths.dir
 C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/CMakeFiles/ledger_review_entry_gtest.dir
+C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/CMakeFiles/ledger_capacity_cleanup_gtest.dir
+C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/CMakeFiles/ledger_path_binding_gtest.dir
+C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/CMakeFiles/ledger_concurrent_save_gtest.dir
+C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/CMakeFiles/ledger_load_limits_gtest.dir
 C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/CMakeFiles/RUN_TESTS.dir
 C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/CMakeFiles/ALL_BUILD.dir
 C:/Users/31399/Documents/ChatGPT/SE_Experiment/code/build/CMakeFiles/ZERO_CHECK.dir

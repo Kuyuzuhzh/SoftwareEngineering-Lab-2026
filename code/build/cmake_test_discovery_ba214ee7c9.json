@@ -1,0 +1,22 @@
+{
+  "tests": 2,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "CapacityCleanupTest",
+      "tests": 2,
+      "testsuite": [
+        {
+          "name": "CleanupDoesNotDeleteOtherOpenOrClosedBookEntries",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\capacity_cleanup_gtest.cpp",
+          "line": 148
+        },
+        {
+          "name": "ReturnsLimitExceededWhenTargetBookHasNoEntry",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\capacity_cleanup_gtest.cpp",
+          "line": 180
+        }
+      ]
+    }
+  ]
+}

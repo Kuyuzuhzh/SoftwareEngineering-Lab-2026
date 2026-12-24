@@ -39,11 +39,15 @@ struct WindowState {
                     L"用户" + std::to_wstring(id),
                     {}});
             }
-            service = ledger::CreateLedgerService(std::move(snapshot));
-            startup_status = service->SaveAs(kDefaultDataFile);
+            auto candidate = ledger::CreateLedgerService(std::move(snapshot));
+            startup_status = candidate->SaveAs(kDefaultDataFile);
+            if (startup_status.code == ledger::ErrorCode::Ok) {
+                service = std::move(candidate);
+            }
         }
         if (startup_status.code == ledger::ErrorCode::Ok) {
             current_file = kDefaultDataFile;
+            persistence_ready = true;
         }
     }
 
@@ -51,6 +55,7 @@ struct WindowState {
     ledger::ui::Win32FileDialog dialogs;
     std::filesystem::path current_file;
     ledger::Status startup_status;
+    bool persistence_ready{false};
 };
 
 WindowState* GetState(HWND window) {
@@ -60,6 +65,13 @@ WindowState* GetState(HWND window) {
 
 void SetStatus(HWND window, const std::wstring& text) {
     SetWindowTextW(GetDlgItem(window, kStatusLabel), text.c_str());
+}
+
+void SetPersistenceControlsEnabled(HWND window, bool enabled) {
+    for (const int control_id :
+         {kSaveButton, kCreateBookButton, kOperationsButton}) {
+        EnableWindow(GetDlgItem(window, control_id), enabled ? TRUE : FALSE);
+    }
 }
 
 std::wstring WideError(const std::string& text) {
@@ -106,6 +118,9 @@ void OpenFile(HWND window, WindowState& state) {
     const auto status = state.service->Open(*relative);
     if (status.code == ledger::ErrorCode::Ok) {
         state.current_file = *relative;
+        state.startup_status = status;
+        state.persistence_ready = true;
+        SetPersistenceControlsEnabled(window, true);
         SetStatus(window, L"已打开：" + relative->wstring());
     } else {
         SetStatus(window, L"无法打开文件：" + WideError(status.message));
@@ -158,13 +173,15 @@ std::wstring ControlText(HWND dialog, int control_id) {
     return text;
 }
 
-void CreateBookDialogControls(HWND dialog) {
+bool CreateBookDialogControls(HWND dialog) {
     const auto instance = reinterpret_cast<HINSTANCE>(
         GetWindowLongPtrW(dialog, GWLP_HINSTANCE));
-    CreateWindowExW(
+    if (CreateWindowExW(
         0, L"STATIC", L"账本名称：", WS_CHILD | WS_VISIBLE,
-        20, 22, 90, 24, dialog, nullptr, instance, nullptr);
-    CreateWindowExW(
+        20, 22, 90, 24, dialog, nullptr, instance, nullptr) == nullptr) {
+        return false;
+    }
+    if (CreateWindowExW(
         WS_EX_CLIENTEDGE,
         L"EDIT",
         L"",
@@ -176,11 +193,15 @@ void CreateBookDialogControls(HWND dialog) {
         dialog,
         reinterpret_cast<HMENU>(static_cast<INT_PTR>(kBookNameEdit)),
         instance,
-        nullptr);
-    CreateWindowExW(
+        nullptr) == nullptr) {
+        return false;
+    }
+    if (CreateWindowExW(
         0, L"STATIC", L"创建者编号：", WS_CHILD | WS_VISIBLE,
-        20, 62, 90, 24, dialog, nullptr, instance, nullptr);
-    CreateWindowExW(
+        20, 62, 90, 24, dialog, nullptr, instance, nullptr) == nullptr) {
+        return false;
+    }
+    if (CreateWindowExW(
         WS_EX_CLIENTEDGE,
         L"EDIT",
         L"1",
@@ -192,8 +213,10 @@ void CreateBookDialogControls(HWND dialog) {
         dialog,
         reinterpret_cast<HMENU>(static_cast<INT_PTR>(kCreatorIdEdit)),
         instance,
-        nullptr);
-    CreateWindowExW(
+        nullptr) == nullptr) {
+        return false;
+    }
+    if (CreateWindowExW(
         0,
         L"BUTTON",
         L"创建",
@@ -205,8 +228,10 @@ void CreateBookDialogControls(HWND dialog) {
         dialog,
         reinterpret_cast<HMENU>(static_cast<INT_PTR>(kConfirmCreateButton)),
         instance,
-        nullptr);
-    CreateWindowExW(
+        nullptr) == nullptr) {
+        return false;
+    }
+    if (CreateWindowExW(
         0,
         L"BUTTON",
         L"取消",
@@ -218,8 +243,11 @@ void CreateBookDialogControls(HWND dialog) {
         dialog,
         reinterpret_cast<HMENU>(static_cast<INT_PTR>(kCancelCreateButton)),
         instance,
-        nullptr);
+        nullptr) == nullptr) {
+        return false;
+    }
     SetFocus(GetDlgItem(dialog, kBookNameEdit));
+    return true;
 }
 
 void ConfirmCreateBook(HWND dialog, CreateBookDialogState& state) {
@@ -278,8 +306,7 @@ LRESULT CALLBACK CreateBookDialogProcedure(
 
     switch (message) {
     case WM_CREATE:
-        CreateBookDialogControls(dialog);
-        return 0;
+        return CreateBookDialogControls(dialog) ? 0 : -1;
     case WM_COMMAND:
         if (auto* state = GetDialogState(dialog)) {
             if (LOWORD(w_param) == kConfirmCreateButton) {
@@ -326,6 +353,11 @@ void ShowCreateBookDialog(HWND owner, WindowState& state) {
         dialog_state.get());
     if (dialog == nullptr) {
         EnableWindow(owner, TRUE);
+        MessageBoxW(
+            owner,
+            L"无法创建新建账本窗口。",
+            L"窗口创建失败",
+            MB_OK | MB_ICONERROR);
         return;
     }
     dialog_state.release();
@@ -350,11 +382,11 @@ void ShowCreateBookDialog(HWND owner, WindowState& state) {
     SetActiveWindow(owner);
 }
 
-void CreateControls(HWND window) {
+bool CreateControls(HWND window) {
     const auto instance = reinterpret_cast<HINSTANCE>(
         GetWindowLongPtrW(window, GWLP_HINSTANCE));
 
-    CreateWindowExW(
+    if (CreateWindowExW(
         0,
         L"STATIC",
         L"多人共享记账系统。数据文件：data/ledger.json",
@@ -366,8 +398,10 @@ void CreateControls(HWND window) {
         window,
         reinterpret_cast<HMENU>(static_cast<INT_PTR>(kStatusLabel)),
         instance,
-        nullptr);
-    CreateWindowExW(
+        nullptr) == nullptr) {
+        return false;
+    }
+    if (CreateWindowExW(
         0,
         L"BUTTON",
         L"打开账本...",
@@ -379,8 +413,10 @@ void CreateControls(HWND window) {
         window,
         reinterpret_cast<HMENU>(static_cast<INT_PTR>(kOpenButton)),
         instance,
-        nullptr);
-    CreateWindowExW(
+        nullptr) == nullptr) {
+        return false;
+    }
+    if (CreateWindowExW(
         0,
         L"BUTTON",
         L"账本另存为...",
@@ -392,8 +428,10 @@ void CreateControls(HWND window) {
         window,
         reinterpret_cast<HMENU>(static_cast<INT_PTR>(kSaveButton)),
         instance,
-        nullptr);
-    CreateWindowExW(
+        nullptr) == nullptr) {
+        return false;
+    }
+    if (CreateWindowExW(
         0,
         L"BUTTON",
         L"新建账本",
@@ -405,8 +443,10 @@ void CreateControls(HWND window) {
         window,
         reinterpret_cast<HMENU>(static_cast<INT_PTR>(kCreateBookButton)),
         instance,
-        nullptr);
-    CreateWindowExW(
+        nullptr) == nullptr) {
+        return false;
+    }
+    if (CreateWindowExW(
         0,
         L"BUTTON",
         L"账本操作",
@@ -418,7 +458,10 @@ void CreateControls(HWND window) {
         window,
         reinterpret_cast<HMENU>(static_cast<INT_PTR>(kOperationsButton)),
         instance,
-        nullptr);
+        nullptr) == nullptr) {
+        return false;
+    }
+    return true;
 }
 
 LRESULT CALLBACK WindowProcedure(
@@ -436,10 +479,16 @@ LRESULT CALLBACK WindowProcedure(
 
     switch (message) {
     case WM_CREATE:
-        CreateControls(window);
-        if (const auto* state = GetState(window);
-            state && state->startup_status.code != ledger::ErrorCode::Ok) {
-            SetStatus(window, L"数据文件加载失败：" + WideError(state->startup_status.message));
+        if (!CreateControls(window)) {
+            return -1;
+        }
+        if (const auto* state = GetState(window)) {
+            SetPersistenceControlsEnabled(window, state->persistence_ready);
+            if (!state->persistence_ready) {
+                SetStatus(
+                    window,
+                    L"数据文件加载失败：" + WideError(state->startup_status.message));
+            }
         }
         return 0;
     case WM_COMMAND:
@@ -449,12 +498,24 @@ LRESULT CALLBACK WindowProcedure(
                 OpenFile(window, *state);
                 return 0;
             case kSaveButton:
+                if (!state->persistence_ready) {
+                    SetStatus(window, L"当前没有可保存的账本文件");
+                    return 0;
+                }
                 SaveFile(window, *state);
                 return 0;
             case kCreateBookButton:
+                if (!state->persistence_ready) {
+                    SetStatus(window, L"请先打开有效的账本文件");
+                    return 0;
+                }
                 ShowCreateBookDialog(window, *state);
                 return 0;
             case kOperationsButton:
+                if (!state->persistence_ready) {
+                    SetStatus(window, L"请先打开有效的账本文件");
+                    return 0;
+                }
                 ledger::ui::ShowOperationsDialog(window, *state->service);
                 return 0;
             default:
@@ -501,7 +562,14 @@ int WINAPI wWinMain(
         return 1;
     }
 
-    ledger::ui::SetProjectWorkingDirectory();
+    if (!ledger::ui::SetProjectWorkingDirectory()) {
+        MessageBoxW(
+            nullptr,
+            L"无法设置项目工作目录，程序将退出。",
+            L"启动失败",
+            MB_OK | MB_ICONERROR);
+        return 1;
+    }
 
     auto state = std::make_unique<WindowState>();
     HWND window = CreateWindowExW(
@@ -518,6 +586,11 @@ int WINAPI wWinMain(
         instance,
         state.get());
     if (window == nullptr) {
+        MessageBoxW(
+            nullptr,
+            L"无法创建主窗口。",
+            L"启动失败",
+            MB_OK | MB_ICONERROR);
         return 1;
     }
     state.release();

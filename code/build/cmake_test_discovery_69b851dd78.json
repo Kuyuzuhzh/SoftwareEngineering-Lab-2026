@@ -1,0 +1,27 @@
+{
+  "tests": 3,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "PathBindingTest",
+      "tests": 3,
+      "testsuite": [
+        {
+          "name": "FileDataStoreKeepsBoundRootAfterWorkingDirectoryChanges",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\path_binding_gtest.cpp",
+          "line": 59
+        },
+        {
+          "name": "OpenAndPersistStayInInitialWorkspaceAfterCwdChange",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\path_binding_gtest.cpp",
+          "line": 82
+        },
+        {
+          "name": "SaveAsUsesCapturedWorkspaceRootNotLaterCwd",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\path_binding_gtest.cpp",
+          "line": 110
+        }
+      ]
+    }
+  ]
+}

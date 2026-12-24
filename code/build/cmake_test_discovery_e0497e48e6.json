@@ -1,0 +1,27 @@
+{
+  "tests": 3,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "LoadLimitsTest",
+      "tests": 3,
+      "testsuite": [
+        {
+          "name": "RejectsOversizedSnapshotBeforeParsing",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\load_limits_gtest.cpp",
+          "line": 54
+        },
+        {
+          "name": "LoadsValidSnapshotWithinLimit",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\load_limits_gtest.cpp",
+          "line": 73
+        },
+        {
+          "name": "ConvertsMalformedSmallFileToErrorStatus",
+          "file": "C:\\Users\\31399\\Documents\\ChatGPT\\SE_Experiment\\code\\tests\\load_limits_gtest.cpp",
+          "line": 87
+        }
+      ]
+    }
+  ]
+}

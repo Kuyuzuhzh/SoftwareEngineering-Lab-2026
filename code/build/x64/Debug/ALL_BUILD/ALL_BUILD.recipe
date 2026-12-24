@@ -5,7 +5,19 @@
       <FullPath>C:\Users\31399\Documents\ChatGPT\SE_Experiment\code\build\x64\Debug\ZERO_CHECK</FullPath>
     </ProjectOutput>
     <ProjectOutput>
+      <FullPath>C:\Users\31399\Documents\ChatGPT\SE_Experiment\code\build\Debug\ledger_capacity_cleanup_gtest.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\31399\Documents\ChatGPT\SE_Experiment\code\build\Debug\ledger_concurrent_save_gtest.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
       <FullPath>C:\Users\31399\Documents\ChatGPT\SE_Experiment\code\build\Debug\ledger_console.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\31399\Documents\ChatGPT\SE_Experiment\code\build\Debug\ledger_load_limits_gtest.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\31399\Documents\ChatGPT\SE_Experiment\code\build\Debug\ledger_path_binding_gtest.exe</FullPath>
     </ProjectOutput>
     <ProjectOutput>
       <FullPath>C:\Users\31399\Documents\ChatGPT\SE_Experiment\code\build\Debug\ledger_review_entry_gtest.exe</FullPath>
